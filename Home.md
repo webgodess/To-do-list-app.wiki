@@ -25,7 +25,13 @@ function Todo(name) {
 
 We created an initial to do list : ` var todo = new Todo("todos-vanillajs");`
 
+On load the function setView() is called, the default view is All and the default location hash is #all, which shows all list items regardless of if they've been completed or not. If we change the view from all to completed or to only active setView() will be called again.
 
+```
+ function setView() {
+    todo.controller.setView(document.location.hash);
+  }
+  $on(window, "load", setView);
+  $on(window, "hashchange", setView);
+```
 
-
-On load, if we have previously loaded to-dos that haven't been completed or deleted if they have been completed we will be presented with them.
