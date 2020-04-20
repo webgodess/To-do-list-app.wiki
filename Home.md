@@ -34,4 +34,20 @@ On load the function setView() is called, the default view is All and the defaul
   $on(window, "load", setView);
   $on(window, "hashchange", setView);
 ```
+A method attached to the view constructor function will be called, This function is:
+
+`
+View.prototype.render = function (viewCmd, parameter) {
+    var self = this;
+
+var viewCommands = {
+      showEntries: function () {
+        self.$todoList.innerHTML = self.template.show(parameter);
+      }
+}
+//In this case viewCmd = showEntries
+ viewCommands[viewCmd]();
+
+`
+
 
