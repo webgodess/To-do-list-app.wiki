@@ -47,7 +47,7 @@ var viewCommands = {
 }
 //In this case viewCmd = showEntries
  viewCommands[viewCmd]();
-
+}
 ```
 
 
