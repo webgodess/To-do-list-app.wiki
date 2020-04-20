@@ -36,7 +36,7 @@ On load the function setView() is called, the default view is All and the defaul
 ```
 A method attached to the view constructor function will be called, This function is:
 
-`
+```
 View.prototype.render = function (viewCmd, parameter) {
     var self = this;
 
@@ -48,6 +48,6 @@ var viewCommands = {
 //In this case viewCmd = showEntries
  viewCommands[viewCmd]();
 
-`
+```
 
 
