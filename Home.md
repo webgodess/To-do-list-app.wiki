@@ -53,7 +53,7 @@ var viewCommands = {
 ### Adding a new item to the list
 
 
-   * collection if no collection already exists
+   
 If no list has been created yet a new client side storage object will be initialised and it takes a parameter of name`and a callback that will depend on the action . In the event that we are adding a list the callback is ``
 ```
 function Store(name, callback) {
