@@ -107,4 +107,20 @@ Model.prototype.create = function (title, callback) {
 
 ```
 
+The callback in this case is as follows 
+```
+Controller.prototype.addItem = function (title) {
+    var self = this;
+    console.log(title);
+    if (title.trim() === "") {
+      return;
+    }
+
+    self.model.create(title, function () {
+      self.view.render("clearNewTodo");
+      self._filter(true);
+    });
+  };
+```
+
 #### Saving a new to do 
