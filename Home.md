@@ -150,3 +150,43 @@ function Controller(model, view) {
 }
 ```
 #### Saving items
+
+A save method is attached to the store constructor function, this saves the given data to the database.  If no item exists it will create a new item, otherwise it'll simply update an existing item's properties.
+
+/*
+ updateData : The data to save back into the DB
+ callback : The callback to fire after saving
+   id : An optional param to enter an ID of an item to update
+/*
+
+Store.prototype.save = function (updateData, callback, id) {
+    var data = JSON.parse(localStorage[this._dbName]);
+    console.log(data);
+    var todos = data.todos;
+    callback = callback || function () {};
+    console.log(callback);
+
+    // If an ID was actually given, find the item and update each property
+    if (id) {
+      for (var i = 0; i < todos.length; i++) {
+        if (todos[i].id === id) {
+          for (var key in updateData) {
+            todos[i][key] = updateData[key];
+          }
+          break;
+        }
+      }
+
+      localStorage[this._dbName] = JSON.stringify(data);
+      callback.call(this, todos);
+    } else {
+      // Generate an ID
+      let newId = Date.now();
+      // Assign an ID
+      updateData.id = parseInt(newId);
+      todos.push(updateData);
+      localStorage[this._dbName] = JSON.stringify(data);
+      callback.call(this, [updateData]);
+      console.log(id);
+    }
+  };
