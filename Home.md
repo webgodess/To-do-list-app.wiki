@@ -79,3 +79,30 @@ function Store(name, callback) {
 ```
  
 #### 2.The model instance is created
+
+- The Model constructor function that takes a parameter of store, which is a reference to the client side storage class, is created.
+ 
+```
+function Model(storage) {
+    this.storage = storage;
+  }
+```
+- A new todo Model is created and we add a method called create to the Model prototype. This method takes 2 arguments, a title (which is a string) and a callback. Within this method a new item object is created called newItem and it takes a title and a completed key. 
+
+```
+Model.prototype.create = function (title, callback) {
+    title = title || "";
+    callback = callback || function () {};
+    console.log(callback);
+
+    var newItem = {
+      // trim removes whitespace from both ends of a string
+      title: title.trim(),
+      completed: false,
+    };
+
+    this.storage.save(newItem, callback);
+    console.log(this.storage);
+  };
+
+```
