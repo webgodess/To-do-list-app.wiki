@@ -52,9 +52,9 @@ var viewCommands = {
 
 ### Adding a new item to the list
 
-This is done in many steps : 
+*This is done in many steps :* 
 
-1. It starts with the creation of a local storage object
+####1. It starts with the creation of a local storage object
    
 If no list has been created yet a new client side storage object will be initialised and it takes a parameter of name`and a callback that will depend on the action . In the event that we are adding a list the callback is 
 ```
@@ -77,4 +77,4 @@ function Store(name, callback) {
   }
 ```
 
-2. The model instance is created
+####2. The model instance is created
