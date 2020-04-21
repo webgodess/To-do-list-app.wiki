@@ -140,7 +140,17 @@ function View(template) {
     this.$newTodo = qs(".new-todo");
   }
 ```
-the event in the following function is newTodo and the handler is ``````
+the event in the following function is newTodo and the handler is ```
+function Controller(model, view) {
+    var self = this;
+    self.model = model;
+    self.view = view;
+
+    self.view.bind("newTodo", function (title) {
+      self.addItem(title);
+    });
+}
+```
 ```
  View.prototype.bind = function (event, handler) {
     var self = this;
