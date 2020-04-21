@@ -88,7 +88,7 @@ function Model(storage) {
   }
 ```
 - A new todo Model is created and we add a method called create to the Model prototype. This method takes 2 arguments, a title (which is a string) and a callback. Within this method a new item object is created called newItem and it takes 2 keys , title and completed. 
-
+A method attached to the store prototype will save the given data to the database. This method is discussed further in the saving items section.
 ```
 Model.prototype.create = function (title, callback) {
     title = title || "";
@@ -123,4 +123,4 @@ Controller.prototype.addItem = function (title) {
   };
 ```
 
-#### Saving a new to do 
+#### Saving items
