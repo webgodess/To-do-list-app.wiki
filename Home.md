@@ -153,6 +153,7 @@ function Controller(model, view) {
 
 A save method is attached to the store constructor function, this saves the given data to the database.  If no item exists it will create a new item, otherwise it'll simply update an existing item's properties.
 
+```
 /*
  updateData : The data to save back into the DB
  callback : The callback to fire after saving
@@ -190,3 +191,4 @@ Store.prototype.save = function (updateData, callback, id) {
       console.log(id);
     }
   };
+```
