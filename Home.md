@@ -123,7 +123,7 @@ Controller.prototype.addItem = function (title) {
   };
 ```
 
-3.The view constructor takes a todo application event and registers the handler. The event in this case is newTodo
+#### 3.The view constructor takes a todo application event and registers the handler. The event in this case is newTodo
 
 ```
  View.prototype.bind = function (event, handler) {
