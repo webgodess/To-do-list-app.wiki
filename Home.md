@@ -77,5 +77,5 @@ function Store(name, callback) {
    
   }
 ```
- ####
-2.The model instance is created
+ 
+#### 2.The model instance is created
