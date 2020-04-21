@@ -67,11 +67,11 @@ function Store(name, callback) {
       };
 
       localStorage[name] = JSON.stringify(data);
-      console.log(localStorage[name]);
+      
     }
 
     callback.call(this, JSON.parse(localStorage[name]));
-    console.log(callback.call());
+   
   }
 ```
 
