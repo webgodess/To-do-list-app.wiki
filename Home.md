@@ -140,7 +140,7 @@ function View(template) {
     this.$newTodo = qs(".new-todo");
   }
 ```
-
+the event in the following function is newTodo and the handler is ``````
 ```
  View.prototype.bind = function (event, handler) {
     var self = this;
