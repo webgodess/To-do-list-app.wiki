@@ -87,7 +87,7 @@ function Model(storage) {
     this.storage = storage;
   }
 ```
-- A new todo Model is created and we add a method called create to the Model prototype. This method takes 2 arguments, a title (which is a string) and a callback. Within this method a new item object is created called newItem and it takes a title and a completed key. 
+- A new todo Model is created and we add a method called create to the Model prototype. This method takes 2 arguments, a title (which is a string) and a callback. Within this method a new item object is created called newItem and it takes 2 keys , title and completed. 
 
 ```
 Model.prototype.create = function (title, callback) {
@@ -106,3 +106,5 @@ Model.prototype.create = function (title, callback) {
   };
 
 ```
+
+#### Saving a new to do 
