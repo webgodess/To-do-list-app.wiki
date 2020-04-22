@@ -351,3 +351,46 @@ Controller.prototype.editItemSave = function (id, title) {
 ```
 
 
+### Deleting an item from the list
+
+#### 1. A model with the specified query is found using the read method on the model constructor function
+
+```
+Model.prototype.read = function (query, callback) {
+    var queryType = typeof query;
+    callback = callback || function () {};
+    
+    if (queryType === "function") {
+      callback = query;
+      return this.storage.findAll(callback);
+    } else if (queryType === "string" || queryType === "number") {
+      query = parseInt(query, 10);
+      this.storage.find({ id: query }, callback);
+    } else {
+      this.storage.find(query, callback);
+    }
+  };
+```
+The queryType is a function and the callback is: 
+
+```
+Controller.prototype.removeItem = function (id) {
+    var self = this;
+    var items;
+    self.model.read(function (data) {
+      items = data;
+    });
+
+    items.forEach(function (item) {
+      if (item.id === id) {
+      }
+    });
+
+    self.model.remove(id, function () {
+      self.view.render("removeItem", id);
+    });
+
+    self._filter();
+  };
+
+```
