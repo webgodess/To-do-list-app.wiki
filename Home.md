@@ -244,7 +244,7 @@ The callback in the function above is :
   };
 ```
 
-#### 2.The view constructor editItem method gives an "editing" class name to the list item.
+#### 3.The view constructor editItem method gives an "editing" class name to the list item.
 
 The list item is selected according to the id then we give it a class of editing.
 When we've entered our input it is given a class name of edit and appended to the list item and the list item title is changed to the input value.
