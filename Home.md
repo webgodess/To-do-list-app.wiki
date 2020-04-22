@@ -151,7 +151,7 @@ function Controller(model, view) {
 ```
 #### Saving items
 
-A save method is attached to the store constructor function, this saves the given data to the database.  If no item exists it will create a new item, otherwise it'll simply update an existing item's properties.
+A save method is attached to the store constructor function, this saves the given data to the database.  If no item exists it will create a new item, otherwise it'll simply update an existing item's properties. A new id is generated and then assigned to the todo item if none has already been assigned. the new todo now has a key of title,completed and id.
 
 ```
 /*
