@@ -394,3 +394,22 @@ Controller.prototype.removeItem = function (id) {
   };
 
 ```
+
+#### 2.ALl the data from the collection is retrieved
+
+```
+Store.prototype.findAll = function (callback) {
+    callback = callback || function () {};
+    callback.call(this, JSON.parse(localStorage[this._dbName]).todos);
+    
+  };
+```
+
+The callback is : 
+
+```
+controller.model.read(function (data) {
+      items = data;
+    });
+```
+
