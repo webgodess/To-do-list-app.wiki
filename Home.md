@@ -208,3 +208,39 @@ View.prototype.render = function (viewCmd, parameter) {
   };
 }
 ```
+
+#### 2.Finds the item based on the id passed as a query
+
+```
+Store.prototype.find = function (query, callback) {
+    if (!callback) {
+      return;
+    }
+
+    var todos = JSON.parse(localStorage[this._dbName]).todos;
+ 
+    callback.call(
+      this,
+      todos.filter(function (todo) {
+        console.log(query);
+        for (var q in query) {
+          if (query[q] !== todo[q]) {
+            return false;
+          }
+        }
+        return true;
+      })
+    );
+  };
+
+```
+The callback in the function above is :
+
+```
+ Controller.prototype.editItem = function (id) {
+    var self = this;
+    self.model.read(id, function (data) {
+      self.view.render("editItem", { id: id, title: data[0].title });
+    });
+  };
+```
