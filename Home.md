@@ -160,8 +160,7 @@ Store.prototype.save = function (updateData, callback, id) {
     var data = JSON.parse(localStorage[this._dbName]);
     var todos = data.todos;
     callback = callback || function () {};
-    console.log(callback);
-
+    
     // If an ID was actually given, find the item and update each property
     if (id) {
       for (var i = 0; i < todos.length; i++) {
@@ -299,11 +298,8 @@ function Controller(model, view) {
 ```
 Store.prototype.save = function (updateData, callback, id) {
     var data = JSON.parse(localStorage[this._dbName]);
-    console.log(data);
     var todos = data.todos;
     callback = callback || function () {};
-    console.log(callback);
-
     // If an ID was actually given, find the item and update each property
     if (id) {
       for (var i = 0; i < todos.length; i++) {
@@ -325,10 +321,31 @@ Store.prototype.save = function (updateData, callback, id) {
       todos.push(updateData);
       localStorage[this._dbName] = JSON.stringify(data);
       callback.call(this, [updateData]);
-      console.log(id);
     }
   };
 
 ```
+The callback being referred to in the above function is as follows: 
 
+```
+Controller.prototype.editItemSave = function (id, title) {
+    var self = this;
 
+    while (title[0] === " ") {
+      title = title.slice(1);
+    }
+
+    while (title[title.length - 1] === " ") {
+      title = title.slice(0, -1);
+    }
+
+    if (title.length !== 0) {
+      self.model.update(id, { title: title }, function () {
+        self.view.render("editItemDone", { id: id, title: title });
+      });
+    } else {
+      self.removeItem(id);
+    }
+  };
+
+```
