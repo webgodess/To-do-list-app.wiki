@@ -93,7 +93,6 @@ A method attached to the store prototype will save the given data to the databas
 Model.prototype.create = function (title, callback) {
     title = title || "";
     callback = callback || function () {};
-    console.log(callback);
 
     var newItem = {
       // trim removes whitespace from both ends of a string
@@ -102,7 +101,6 @@ Model.prototype.create = function (title, callback) {
     };
 
     this.storage.save(newItem, callback);
-    console.log(this.storage);
   };
 
 ```
@@ -111,7 +109,6 @@ The callback in this case is as follows
 ```
 Controller.prototype.addItem = function (title) {
     var self = this;
-    console.log(title);
     if (title.trim() === "") {
       return;
     }
@@ -131,7 +128,6 @@ Controller.prototype.addItem = function (title) {
  if (event === "newTodo") {
       $on(self.$newTodo, "change", function () {
         handler(self.$newTodo.value);
-        console.log(handler);
       });
     }
 }
@@ -162,7 +158,6 @@ A save method is attached to the store constructor function, this saves the give
 
 Store.prototype.save = function (updateData, callback, id) {
     var data = JSON.parse(localStorage[this._dbName]);
-    console.log(data);
     var todos = data.todos;
     callback = callback || function () {};
     console.log(callback);
@@ -188,7 +183,7 @@ Store.prototype.save = function (updateData, callback, id) {
       todos.push(updateData);
       localStorage[this._dbName] = JSON.stringify(data);
       callback.call(this, [updateData]);
-      console.log(id);
+      
     }
   };
 ```
