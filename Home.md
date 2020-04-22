@@ -273,7 +273,7 @@ View.prototype._editItem = function (id, title) {
 
   View.prototype.bind = function (event, handler) {
     var self = this;
- } else if (event === "itemEdit") {
+ else if (event === "itemEdit") {
       $delegate(self.$todoList, "li label", "dblclick", function () {
         handler({ id: self._itemId(this) });
         
@@ -281,3 +281,16 @@ View.prototype._editItem = function (id, title) {
   };
 
 ```
+
+The handler in the above function is : 
+```
+function Controller(model, view) {
+    var self = this;
+    self.model = model;
+    self.view = view;
+ self.view.bind("itemEdit", function (item) {
+      self.editItem(item.id);
+    });
+}
+```
+
