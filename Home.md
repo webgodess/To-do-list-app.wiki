@@ -222,7 +222,6 @@ Store.prototype.find = function (query, callback) {
     callback.call(
       this,
       todos.filter(function (todo) {
-        console.log(query);
         for (var q in query) {
           if (query[q] !== todo[q]) {
             return false;
