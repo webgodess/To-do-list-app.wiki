@@ -266,3 +266,18 @@ View.prototype._editItem = function (id, title) {
     input.value = title;
   };
 ```
+
+#### 4. The bind method attached to the view constructor takes the itemEdit event and registers the handler
+
+```
+
+  View.prototype.bind = function (event, handler) {
+    var self = this;
+ } else if (event === "itemEdit") {
+      $delegate(self.$todoList, "li label", "dblclick", function () {
+        handler({ id: self._itemId(this) });
+        
+      });
+  };
+
+```
