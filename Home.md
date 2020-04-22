@@ -395,7 +395,7 @@ Controller.prototype.removeItem = function (id) {
 
 ```
 
-#### 2.ALl the data from the collection is retrieved
+#### 2.All the data from the collection is retrieved
 
 ```
 Store.prototype.findAll = function (callback) {
@@ -413,3 +413,18 @@ controller.model.read(function (data) {
     });
 ```
 
+#### 3.A model is removed from storage
+
+```
+Model.prototype.remove = function (id, callback) {
+    this.storage.remove(id, callback);
+  };
+```
+
+The callback is: 
+
+```
+ controller.model.remove(id, function () {
+     controller.view.render("removeItem", id);
+    });
+```
