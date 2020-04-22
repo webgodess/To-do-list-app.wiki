@@ -187,3 +187,24 @@ Store.prototype.save = function (updateData, callback, id) {
     }
   };
 ```
+
+### Updating a todo list item
+
+When we double click to edit an item, many steps are called into play.
+
+1. The view constructor function renders the given command with the options
+
+the given command in this case is setfilter, according to the page location we are on we see the tasks. The parameter here is currentPage.
+
+Here is the function : 
+ 
+```
+View.prototype.render = function (viewCmd, parameter) {
+    var self = this;
+ var viewCommands = {
+ setFilter: function () {
+        self._setFilter(parameter);
+       viewCommands[viewCmd]();
+  };
+}
+```
