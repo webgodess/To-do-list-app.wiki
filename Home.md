@@ -499,7 +499,6 @@ and the handler is:
 ```
 Store.prototype.save = function (updateData, callback, id) {
     var data = JSON.parse(localStorage[this._dbName]);
-    console.log(data);
     var todos = data.todos;
     callback = callback || function () {};
  
