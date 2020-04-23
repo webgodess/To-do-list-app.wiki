@@ -472,3 +472,22 @@ Controller.prototype._updateCount = function () {
   };
 ```
  It updates the pieces of the page which change depending on the remaining number of todos
+
+
+##### 5. The given command is rendered with the options 
+
+```
+View.prototype.bind = function (event, handler) {
+    var self = this;
+else if (event === "itemRemove") {
+      $delegate(self.$todoList, ".destroy", "click", function () {
+        handler({ id: self._itemId(this) });
+      });
+
+```
+and the handler is: 
+ ```
+ self.view.bind("itemRemove", function (item) {
+      self.removeItem(item.id);
+    });
+```
