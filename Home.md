@@ -495,11 +495,14 @@ and the handler is:
 ### Marking an item as complete
 
 #### 1.Save the given data to the database
- - @param {object} updateData The data to save back into the DB
-  - @param {function} callback The callback to fire after saving
-   -@param {number} id An optional param to enter an ID of an item to update
 
 ```
+ - @param {object} updateData The data to save back into the DB
+
+  - @param {function} callback The callback to fire after saving
+
+   -@param {number} id An optional param to enter an ID of an item to update
+
 Store.prototype.save = function (updateData, callback, id) {
     var data = JSON.parse(localStorage[this._dbName]);
     console.log(data);
