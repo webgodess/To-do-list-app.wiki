@@ -474,7 +474,7 @@ Controller.prototype._updateCount = function () {
  It updates the pieces of the page which change depending on the remaining number of todos
 
 
-##### 5. The given command is rendered with the options 
+#### 5. The given command is rendered with the options 
 
 ```
 View.prototype.bind = function (event, handler) {
