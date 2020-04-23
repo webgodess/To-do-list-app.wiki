@@ -560,7 +560,6 @@ The callback is:
 ```
 Controller.prototype.toggleComplete = function (id, completed, silent) {
     var self = this;
-    console.log(silent);
     self.model.update(id, { completed: completed }, function () {
       self.view.render("elementComplete", {
         id: id,
@@ -572,4 +571,50 @@ Controller.prototype.toggleComplete = function (id, completed, silent) {
       self._filter();
     }
   };
+```
+
+#### 3.A count of all todos is returned 
+
+```
+Model.prototype.getCount = function (callback) {
+    var todos = {
+      active: 0,
+      completed: 0,
+      total: 0,
+    };
+    this.storage.findAll(function (data) {
+      data.forEach(function (todo) {
+        if (todo.completed) {
+          todos.completed++;
+        } else {
+          todos.active++;
+        }
+
+        todos.total++;
+      });
+      callback(todos);
+    });
+  };
+```
+The callback is as follows: 
+
+```
+ // Updates the pieces of the page which change depending on the remaining number of todos.
+  
+  Controller.prototype._updateCount = function () {
+    var self = this;
+    self.model.getCount(function (todos) {
+      self.view.render("updateElementCount", todos.active);
+      self.view.render("clearCompletedButton", {
+        completed: todos.completed,
+        visible: todos.completed > 0,
+      });
+
+      self.view.render("toggleAll", {
+        checked: todos.completed === todos.total,
+      });
+      self.view.render("contentBlockVisibility", { visible: todos.total > 0 });
+    });
+  };
+
 ```
