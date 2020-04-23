@@ -632,25 +632,16 @@ The callback is as follows:
   };
 
 ```
-#### 5.All data from the collection will be retrieved
-   
-```
-Store.prototype.findAll = function (callback) {
-    callback = callback || function () {};
-    callback.call(this, JSON.parse(localStorage[this._dbName]).todos);
-  };
-```
+#### 5. An event is binded to the view and a handler function is called
 
-The callback is : 
 ```
-this.storage.findAll(function (data) {
-      data.forEach(function (todo) {
-        if (todo.completed) {
-          todos.completed++;
-        } else {
-          todos.active++;
-        }
-
-        todos.total++;
-      });
+ View.prototype.bind = function (event, handler) {
+    var self = this;
+(event === "itemToggle") {
+      $delegate(self.$todoList, ".toggle", "click", function () {
+        handler({
+          id: self._itemId(this),
+          completed: this.checked,
+        });
+}
 ```
