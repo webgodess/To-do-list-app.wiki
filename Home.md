@@ -618,3 +618,39 @@ The callback is as follows:
   };
 
 ```
+
+#### 4.The completed item is cleared from the view
+```
+
+ this.$clearCompleted = qs(".clear-completed");
+
+ View.prototype._clearCompletedButton = function (completedCount, visible) {
+    this.$clearCompleted.innerHTML = this.template.clearCompletedButton(
+      completedCount
+    );
+    this.$clearCompleted.style.display = visible ? "block" : "none";
+  };
+
+```
+#### 5.All data from the collection will be retrieved
+   
+```
+Store.prototype.findAll = function (callback) {
+    callback = callback || function () {};
+    callback.call(this, JSON.parse(localStorage[this._dbName]).todos);
+  };
+```
+
+The callback is : 
+```
+this.storage.findAll(function (data) {
+      data.forEach(function (todo) {
+        if (todo.completed) {
+          todos.completed++;
+        } else {
+          todos.active++;
+        }
+
+        todos.total++;
+      });
+```
