@@ -497,19 +497,12 @@ and the handler is:
 #### 1.Save the given data to the database
 
 ```
- - @param {object} updateData The data to save back into the DB
-
-  - @param {function} callback The callback to fire after saving
-
-   -@param {number} id An optional param to enter an ID of an item to update
-
 Store.prototype.save = function (updateData, callback, id) {
     var data = JSON.parse(localStorage[this._dbName]);
     console.log(data);
     var todos = data.todos;
     callback = callback || function () {};
-    console.log(callback);
-
+ 
     // If an ID was actually given, find the item and update each property
     if (id) {
       for (var i = 0; i < todos.length; i++) {
@@ -531,7 +524,27 @@ Store.prototype.save = function (updateData, callback, id) {
       todos.push(updateData);
       localStorage[this._dbName] = JSON.stringify(data);
       callback.call(this, [updateData]);
-      console.log(id);
     }
   };
 ```
+The callback is 
+```
+ Controller.prototype.toggleComplete = function (id, completed, silent) {
+    var self = this;
+    self.model.update(id, { completed: completed }, function () {
+      self.view.render("elementComplete", {
+        id: id,
+        completed: completed,
+      });
+    });
+
+    if (!silent) {
+      self._filter();
+    }
+  };
+
+```
+
+The controller is given ID of a model and a checkbox and it will update the item in storage based on the checkbox's state.
+
+
