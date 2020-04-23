@@ -547,3 +547,19 @@ The callback is
 The controller is given ID of a model and a checkbox and it will update the item in storage based on the checkbox's state.
 
 
+#### 2. Model is updated with an ID, the data to update and a callback to fire when the update is complete
+
+```
+Model.prototype.update = function (id, data, callback) {
+    this.storage.save(data, callback, id);
+  };
+
+```
+
+The callback is:
+```
+Model.prototype.update = function (id, data, callback) {
+    this.storage.save(data, callback, id);
+  };
+
+```
