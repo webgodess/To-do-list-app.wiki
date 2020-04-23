@@ -452,3 +452,23 @@ The callback is:
     });
   };
 ```
+
+The callback in this function is: 
+```
+Controller.prototype._updateCount = function () {
+    var self = this;
+    self.model.getCount(function (todos) {
+      self.view.render("updateElementCount", todos.active);
+      self.view.render("clearCompletedButton", {
+        completed: todos.completed,
+        visible: todos.completed > 0,
+      });
+
+      self.view.render("toggleAll", {
+        checked: todos.completed === todos.total,
+      });
+      self.view.render("contentBlockVisibility", { visible: todos.total > 0 });
+    });
+  };
+```
+ It updates the pieces of the page which change depending on the remaining number of todos
