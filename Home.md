@@ -558,8 +558,18 @@ Model.prototype.update = function (id, data, callback) {
 
 The callback is:
 ```
-Model.prototype.update = function (id, data, callback) {
-    this.storage.save(data, callback, id);
-  };
+Controller.prototype.toggleComplete = function (id, completed, silent) {
+    var self = this;
+    console.log(silent);
+    self.model.update(id, { completed: completed }, function () {
+      self.view.render("elementComplete", {
+        id: id,
+        completed: completed,
+      });
+    });
 
+    if (!silent) {
+      self._filter();
+    }
+  };
 ```
