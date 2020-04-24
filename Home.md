@@ -657,3 +657,5 @@ self.view.bind("itemToggle", function (item) {
     });
 }
 ```
+
+### Marking all todos as complete 
