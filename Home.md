@@ -864,3 +864,22 @@ The callback being:
 
 ```
 
+#### 6. The view recei
+
+```
+  View.prototype.bind = function (event, handler) {
+    var self = this;
+ (event === "toggleAll") {
+      $on(self.$toggleAll, "click", function () {
+        handler({ completed: this.checked });
+      });
+}
+```
+
+and the handler is: 
+```
+ƒ (status) {
+      self.toggleAll(status.completed);
+      console.log(status.completed);
+    }
+```
