@@ -645,3 +645,15 @@ The callback is as follows:
         });
 }
 ```
+
+The handler is : 
+```
+ function Controller(model, view) {
+    var self = this;
+    self.model = model;
+    self.view = view;
+self.view.bind("itemToggle", function (item) {
+      self.toggleComplete(item.id, item.completed);
+    });
+}
+```
