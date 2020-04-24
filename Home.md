@@ -739,3 +739,44 @@ The callback is:
     } 
 ```
 The query is an object: ``` {completed: false} ```
+
+#### 3. The items completed key is updated i the database
+
+```
+*/
+@param {object} updateData The data to save back into the DB
+   * @param {function} callback The callback to fire after saving
+   * @param {number} id An optional param to enter an ID of an item to update
+*/
+
+
+Store.prototype.save = function (updateData, callback, id) {
+    var data = JSON.parse(localStorage[this._dbName]);
+    var todos = data.todos;
+    callback = callback || function () {};
+
+    // If an ID was actually given, find the item and update each property
+    if (id) {
+      for (var i = 0; i < todos.length; i++) {
+        if (todos[i].id === id) {
+          for (var key in updateData) {
+            todos[i][key] = updateData[key];
+          }
+          break;
+        }
+      }
+
+      localStorage[this._dbName] = JSON.stringify(data);
+      callback.call(this, todos);
+    } else {
+      // Generate an ID
+      let newId = Date.now();
+      // Assign an ID
+      updateData.id = parseInt(newId);
+      todos.push(updateData);
+      localStorage[this._dbName] = JSON.stringify(data);
+      callback.call(this, [updateData]);
+    }
+  };
+```
+
