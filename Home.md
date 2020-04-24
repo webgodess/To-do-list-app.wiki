@@ -780,3 +780,14 @@ Store.prototype.save = function (updateData, callback, id) {
   };
 ```
 
+The callback is: 
+```
+//  self.view = view;
+
+ƒ () {
+      self.view.render("elementComplete", {
+        id: id,
+        completed: completed,
+      });
+    }
+```
