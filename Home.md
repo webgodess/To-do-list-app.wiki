@@ -700,20 +700,6 @@ Model.prototype.read = function (query, callback) {
     }
   };
 ```
-The callback in the function is: 
-```
-  */
-  Controller.prototype.toggleAll = function (completed) {
-    var self = this;
-    console.log(completed);
-    self.model.read({ completed: !completed }, function (data) {
-      data.forEach(function (item) {
-        self.toggleComplete(item.id, completed, true);
-        console.log(self.toggleComplete(item.id, completed, true));
-      });
-    });
+The queryType in this function is an object , so ``` this.storage.find(query, callback) ``` is called.
 
-    self._filter();
-  };
 
-```
