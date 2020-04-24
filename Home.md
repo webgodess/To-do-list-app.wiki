@@ -729,7 +729,9 @@ Store.prototype.find = function (query, callback) {
   };
 ```
 
-The callback is ``` ƒ (data) {
+The callback is:
+ ``` 
+ƒ (data) {
       data.forEach(function (item) {
         self.toggleComplete(item.id, completed, true);
         console.log(self.toggleComplete(item.id, completed, true));
