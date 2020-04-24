@@ -738,4 +738,4 @@ The callback is:
       });
     } 
 ```
-The query is the object: ``` {completed: false} ```
+The query is an object: ``` {completed: false} ```
