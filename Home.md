@@ -702,7 +702,7 @@ Model.prototype.read = function (query, callback) {
 ```
 The queryType in this function is an object , so ``` this.storage.find(query, callback) ``` is called.
 
-#### 2. Finds items based on a query given as a JS object
+#### 3. Finds items based on a query given as a JS object
 
 ```
 @param {object} query The query to match against (i.e. {foo: 'bar'})
@@ -740,7 +740,7 @@ The callback is:
 ```
 The query is an object: ``` {completed: false} ```
 
-#### 3. The given data is saved in the database
+#### 4. The given data is saved in the database
 
 ```
 */
@@ -792,7 +792,7 @@ The callback is:
     }
 ```
 
-#### 4. The model is updated and a callback is fired when the update is complete
+#### 5. The model is updated and a callback is fired when the update is complete
 
 ```
  /**
@@ -818,7 +818,7 @@ The callback fired in this case is:
     }
 ```
 
-#### 5. A count of all todos is returned
+#### 6. A count of all todos is returned
 
 ```
 Model.prototype.getCount = function (callback) {
@@ -864,7 +864,7 @@ The callback being:
 
 ```
 
-#### 6. The view recei
+#### 7. The view handles the event toggle all
 
 ```
   View.prototype.bind = function (event, handler) {
