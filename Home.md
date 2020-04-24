@@ -846,6 +846,7 @@ Model.prototype.getCount = function (callback) {
 
 The callback being:
 ```
+// self.view = view;
 ƒ (todos) {
        
       self.view.render("updateElementCount", todos.active);
