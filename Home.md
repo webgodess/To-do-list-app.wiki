@@ -702,4 +702,37 @@ Model.prototype.read = function (query, callback) {
 ```
 The queryType in this function is an object , so ``` this.storage.find(query, callback) ``` is called.
 
+#### 2. Finds items based on a query given as a JS object
 
+```
+@param {object} query The query to match against (i.e. {foo: 'bar'})
+    @param {function} callback	 The callback to fire when the query has completed running
+Store.prototype.find = function (query, callback) {
+    if (!callback) {
+      return;
+    }
+
+    var todos = JSON.parse(localStorage[this._dbName]).todos;
+   
+
+    callback.call(
+      this,
+      todos.filter(function (todo) {
+        for (var q in query) {
+          if (query[q] !== todo[q]) {
+            return false;
+          }
+        }
+        return true;
+      })
+    );
+  };
+```
+
+The callback is ``` ƒ (data) {
+      data.forEach(function (item) {
+        self.toggleComplete(item.id, completed, true);
+        console.log(self.toggleComplete(item.id, completed, true));
+      });
+    } 
+```
