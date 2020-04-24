@@ -740,7 +740,7 @@ The callback is:
 ```
 The query is an object: ``` {completed: false} ```
 
-#### 3. The items completed key is updated i the database
+#### 3. The given data is saved in the database
 
 ```
 */
@@ -790,4 +790,75 @@ The callback is:
         completed: completed,
       });
     }
+```
+
+#### 4. The model is updated and a callback is fired when the update is complete
+
+```
+ /**
+   * Updates a model by giving it an ID, data to update, and a callback to fire when
+   * the update is complete.
+   
+   * @param {number} id The id of the model to update
+   * @param {object} data The properties to update and their new value
+   * @param {function} callback The callback to fire when the update is complete.
+   */
+  Model.prototype.update = function (id, data, callback) {
+    this.storage.save(data, callback, id);
+  };
+```
+
+The callback fired in this case is: 
+```
+ƒ () {
+      self.view.render("elementComplete", {
+        id: id,
+        completed: completed,
+      });
+    }
+```
+
+#### 5. A count of all todos is returned
+
+```
+Model.prototype.getCount = function (callback) {
+    var todos = {
+      active: 0,
+      completed: 0,
+      total: 0,
+    };
+  
+    this.storage.findAll(function (data) {
+      data.forEach(function (todo) {
+        if (todo.completed) {
+          todos.completed++;
+        } else {
+          todos.active++;
+        }
+
+        todos.total++;
+      });
+      callback(todos);
+    });
+  };
+
+```
+
+The callback being:
+```
+ƒ (todos) {
+       
+      self.view.render("updateElementCount", todos.active);
+      self.view.render("clearCompletedButton", {
+        completed: todos.completed,
+        visible: todos.completed > 0,
+      });
+
+      self.view.render("toggleAll", {
+        checked: todos.completed === todos.total,
+      });
+      self.view.render("contentBlockVisibility", { visible: todos.total > 0 });
+    });
+  };
+
 ```
