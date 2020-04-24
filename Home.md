@@ -658,4 +658,28 @@ self.view.bind("itemToggle", function (item) {
 }
 ```
 
-### _Marking all todos as complete_ 
+### Marking all todos as complete 
+
+#### 1. Toggle All checkboxes' on/off state and completeness of models.
+   
+```
+Controller.prototype.toggleAll = function (completed) {
+    var self = this;
+    self.model.read({ completed: !completed }, function (data) {
+      data.forEach(function (item) {
+        self.toggleComplete(item.id, completed, true);
+      });
+    });
+
+    self._filter();
+  };
+```
+
+#### 2.Finds and returns a model in storage
+
+```
+*/
+@param {string|number|object} [query] A query to match models against
+ @param {function} [callback] The callback to fire after the model is found
+*/
+```
