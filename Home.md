@@ -675,11 +675,45 @@ Controller.prototype.toggleAll = function (completed) {
   };
 ```
 
-#### 2.Finds and returns a model in storage
+#### 2. Finds and returns a model in storage
 
 ```
 */
 @param {string|number|object} [query] A query to match models against
  @param {function} [callback] The callback to fire after the model is found
 */
+
+Model.prototype.read = function (query, callback) {
+    var queryType = typeof query;
+    callback = callback || function () {};
+  
+
+    if (queryType === "function") {
+      callback = query;
+
+      return this.storage.findAll(callback);
+    } else if (queryType === "string" || queryType === "number") {
+      query = parseInt(query, 10);
+      this.storage.find({ id: query }, callback);
+    } else {
+      this.storage.find(query, callback);
+    }
+  };
+```
+The callback in the function is: 
+```
+  */
+  Controller.prototype.toggleAll = function (completed) {
+    var self = this;
+    console.log(completed);
+    self.model.read({ completed: !completed }, function (data) {
+      data.forEach(function (item) {
+        self.toggleComplete(item.id, completed, true);
+        console.log(self.toggleComplete(item.id, completed, true));
+      });
+    });
+
+    self._filter();
+  };
+
 ```
