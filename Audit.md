@@ -46,16 +46,31 @@ compress or minify the files.
 * There are a number of insecure HTTP requests. Switching these to HTTPS is 
 reccommended.
 
+<img width="840" alt="Screenshot 2023-09-05 154746" src="https://github.com/webgodess/To-do-list-app/assets/36970748/2da1aff2-3495-4ec0-9d2e-c29fe8a4f51c">
+
+
 Here are a few ideas to optimise the load time : 
 * Preload the largest contentful page by using the following tag in the head of 
 the HTML document : link rel="preload" as="image" 
 href="http://todolistme.net/images/texture.png">.
+
+<img width="694" alt="Screenshot 2023-09-05 154440" src="https://github.com/webgodess/To-do-list-app/assets/36970748/33609e80-5729-4bf4-a2db-88850f157296">
+
+
+
 * Attention should be given to the numerous images that have long waiting 
 times to be loaded and that greatly slow down the page interactivity time, the 
 first step would be compressing them and converting them into next 
 generation formats such as jpeg 2000 or WebP with better compression than 
 PNG or JPEG. This will make the page load faster. We can also regroup them in 
 a folder and call them when needed. 
+
+<img width="252" alt="Screenshot 2023-09-05 153621" src="https://github.com/webgodess/To-do-list-app/assets/36970748/baae54ee-27da-4d45-88c5-18893af6f495">
+
+
+<img width="417" alt="Screenshot 2023-09-05 153855" src="https://github.com/webgodess/To-do-list-app/assets/36970748/11feb1ce-1107-4451-9b66-5330e75ec628">
+
+
 * 27 files were hosted without using a CDN , a CDN should be implemented in 
 order to get better performance, increased reliability and resilience against 
 cyber attacks.
@@ -64,7 +79,7 @@ cyber attacks.
 be due to over-reliance on JavaScript for generating content. A solution 
 would be to look for ways to deliver more HTML content from the start.
 * Vanilla JavaScript should be priviledged over jquery as there is a blocking time 
-of 388 ms with scripts coming from jquery.
+of 585 ms with scripts coming from jquery.
 * The cumulative layout Shift is (0.104), these shifts may be caused by images 
 missing aspect ratio. Aspect ratios should be added to images.
 Our App is still rather small but we are on the right track, we have a fast first 
